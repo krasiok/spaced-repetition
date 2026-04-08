@@ -25,8 +25,19 @@ public class TopicService {
 
         newTopic.setRepetitionCounter(0);
         newTopic.setLastRepetition(LocalDateTime.now());
-        newTopic.setLastRepetition(LocalDateTime.now().plusDays(1));
+        newTopic.setNextRepetition(LocalDateTime.now().plusDays(1));
 
         topicRepository.save(newTopic);
+    }
+
+    public void updateRepetitionCounter(int topicId){
+
+        TopicToRepeat existingTopic = topicRepository.findById(topicId)
+                .orElseThrow(() -> new RuntimeException("Topic not found"));
+
+        existingTopic.setRepetitionCounter(existingTopic.getRepetitionCounter()+1);
+        existingTopic.setLastRepetition(LocalDateTime.now());
+
+        topicRepository.save(existingTopic);
     }
 }

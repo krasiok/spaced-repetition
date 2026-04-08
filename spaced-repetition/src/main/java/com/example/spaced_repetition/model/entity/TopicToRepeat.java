@@ -10,12 +10,13 @@ public class TopicToRepeat {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int topic_id;
+    private int topicId;
 
     private String topic;
     private String description;
     @Enumerated(EnumType.STRING)
     private TopicDifficulty topicDifficulty;
+//    private boolean isTopicRepeated;
     private int repetitionCounter;
     private LocalDateTime lastRepetition;
     private LocalDateTime nextRepetition;
@@ -24,8 +25,8 @@ public class TopicToRepeat {
     public TopicToRepeat() {}
 
 
-    public int getTopic_id() { return topic_id; }
-    public void setTopic_id(int topic_id) { this.topic_id = topic_id; }
+    public int getTopicId() { return topicId; }
+    public void setTopicId(int topicId) { this.topicId = topicId; }
 
     public String getTopic() { return topic; }
     public void setTopic(String topic) { this.topic = topic; }
@@ -35,6 +36,14 @@ public class TopicToRepeat {
 
     public TopicDifficulty getTopicDifficulty() { return topicDifficulty; }
     public void setTopicDifficulty(TopicDifficulty topicDifficulty) { this.topicDifficulty = topicDifficulty; }
+
+//    public boolean isTopicRepeated() {
+//        return isTopicRepeated;
+//    }
+//
+//    public void setTopicRepeated(boolean topicRepeated) {
+//        isTopicRepeated = topicRepeated;
+//    }
 
     public int getRepetitionCounter() { return repetitionCounter; }
     public void setRepetitionCounter(int repetitionCounter) { this.repetitionCounter = repetitionCounter; }

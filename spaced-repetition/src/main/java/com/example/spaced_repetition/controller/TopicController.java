@@ -4,10 +4,7 @@ import com.example.spaced_repetition.model.dto.TopicCreateRequest;
 import com.example.spaced_repetition.service.TopicService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/topics")
@@ -23,5 +20,11 @@ public class TopicController {
         topicService.createNewTopic(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body("Topic successfully added to the database!");
+    }
+
+    @PutMapping("/{topicId}/repeat")
+    public ResponseEntity<String> updateRepetitionCounter(@PathVariable int topicId){
+        topicService.updateRepetitionCounter(topicId);
+        return ResponseEntity.ok("Repetition counter updated");
     }
 }
