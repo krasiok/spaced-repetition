@@ -20,13 +20,14 @@ public enum ForgettingCurve {
         return repetitionInterval;
     }
 
-    public ForgettingCurve next(){
+    public ForgettingCurve next() {
         ForgettingCurve[] values = values();
-        int nextOrdinal = this.ordinal() +1;
 
-        if(nextOrdinal >= values.length){
+        int nextIndex = this.ordinal() + 1;
+
+        if (nextIndex >= values.length) {
             return this;
         }
-        return values[nextOrdinal];
+        return values[nextIndex];
     }
 }

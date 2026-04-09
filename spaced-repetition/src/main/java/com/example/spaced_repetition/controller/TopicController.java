@@ -24,7 +24,7 @@ public class TopicController {
 
     @PutMapping("/{topicId}/repeat")
     public ResponseEntity<String> updateRepetitionCounter(@PathVariable int topicId){
-        topicService.updateRepetitionCounter(topicId);
+        topicService.processSuccessfulRepetition(topicId);
         return ResponseEntity.ok("Repetition counter updated");
     }
 }

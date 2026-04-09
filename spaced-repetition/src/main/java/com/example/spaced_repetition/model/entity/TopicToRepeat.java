@@ -1,5 +1,6 @@
 package com.example.spaced_repetition.model.entity;
 
+import com.example.spaced_repetition.model.enums.ForgettingCurve;
 import com.example.spaced_repetition.model.enums.TopicDifficulty;
 import jakarta.persistence.*;
 
@@ -21,9 +22,19 @@ public class TopicToRepeat {
     private LocalDateTime lastRepetition;
     private LocalDateTime nextRepetition;
 
+    @Enumerated(EnumType.STRING)
+    private ForgettingCurve forgettingCurve = ForgettingCurve.FIRST_REP;
+
 
     public TopicToRepeat() {}
 
+    public ForgettingCurve getForgettingCurve() {
+        return forgettingCurve;
+    }
+
+    public void setForgettingCurve(ForgettingCurve forgettingCurve) {
+        this.forgettingCurve = forgettingCurve;
+    }
 
     public int getTopicId() { return topicId; }
     public void setTopicId(int topicId) { this.topicId = topicId; }
